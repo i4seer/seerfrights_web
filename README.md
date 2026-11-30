@@ -2,6 +2,28 @@
 
 Static production site for `frights.i4seer.com`.
 
+## Current refresh — November 30, 2026
+
+The two author-supplied Amazon series listings were checked directly in the
+browser. All eight listed books have Kindle purchase options and paperback
+product links with Add to cart controls. Don’t Feed the Statue now links directly
+to paperback ASIN B0HMK1WP5Y. Every book page offers its confirmed editions;
+the home and Books pages describe the eight published books as available in
+both formats. News reflects the current check and the new paperback link.
+
+All 20 source-book front covers, JPEG copies, landscape artwork, and thumbnails
+are refreshed from `C:/SEERFRIGHTS/bookNN/images-print`. The catalog continues to
+show the eight confirmed published titles. Asset provenance is stored in
+`data/frights-artwork.json`; edition URLs and publication evidence are stored in
+`docs/amazon-editions.json`.
+
+`python scripts/sync_frights_artwork.py --source C:/SEERFRIGHTS` refreshes artwork,
+publication pages, and cache-versioned URLs. `--versions-only` refreshes publication
+pages and URL versions using the existing artwork. Requires Pillow, fonttools,
+and BeautifulSoup. BeautifulSoup may be installed into this site's `.runtime`
+folder; the local Worlds runtime is also supported. Source books are never changed
+or rebuilt. GitHub, deployment, and validation remain with the owner.
+
 ## Deploy
 Upload the contents of this folder to the web root. The site uses root-relative links and clean directory URLs.
 
@@ -9,7 +31,7 @@ Upload the contents of this folder to the web root. The site uses root-relative 
 The site follows the current Cold Light covers for Books 1–6: near-black blue surfaces, lantern cyan (`#6dded8`), aged cream (`#f5ebd1`), restrained brass, and the same Alegreya SC Black title font and Charter reading font used in the books. All fonts are local, with licenses in `assets/fonts/`.
 
 ## Content
-Books 1–8 are included and marked Available now. Kindle editions are verified for all eight; paperback editions are verified for Books 1–7. See [verified Amazon editions](docs/amazon-editions.json).
+Books 1–8 are included and marked Available now. Kindle and paperback editions are verified for all eight, checked November 30, 2026. See [verified Amazon editions](docs/amazon-editions.json).
 
 ## 2026-10-26 artwork and theme refresh
 

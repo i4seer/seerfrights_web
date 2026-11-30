@@ -1,16 +1,19 @@
 """Export current SEERFRIGHTS artwork and refresh content-versioned local URLs.
 
 Run from any directory: python scripts/sync_frights_artwork.py
-Requires Pillow and fonttools. Does not change source artwork or listings.
+Requires Pillow, fonttools and BeautifulSoup. Does not change source books.
+Published edition links and availability are read from docs/amazon-editions.json.
 """
 from __future__ import annotations
 
 import argparse
 import hashlib
+import html
 import json
 from pathlib import Path
 import re
 import shutil
+import sys
 
 from PIL import Image, ImageDraw, ImageOps
 from fontTools import subset
@@ -81,7 +84,7 @@ def export(source, book_numbers=None):
             "thumbnail": f"/images/{thumbnail.name}?v={digest(thumbnail)}",
         }
         records.append(record)
-        print(f"Synced book {record['number']:02}: {title}")
+        print(f"Synced book {record['number']:02}: {title}", flush=True)
     if book_numbers is not None:
         (ROOT / "data/frights-artwork.json").write_text(json.dumps({"source": "SEERFRIGHTS", "books": records}, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         return records
@@ -109,6 +112,67 @@ def export(source, book_numbers=None):
         icon.resize((size,size),Image.Resampling.LANCZOS).save(ROOT / f"favicon-{size}x{size}.png")
     icon.save(ROOT / "favicon.ico", sizes=[(16,16),(32,32),(48,48),(64,64)])
     return records
+
+
+def refresh_publication():
+    sys.path[:0] = [str(ROOT / '.runtime'), str(ROOT.parent / 'SEERWORLDS_WEB/.runtime')]
+    from bs4 import BeautifulSoup
+    from datetime import date
+    publication = json.loads((ROOT / 'docs/amazon-editions.json').read_text(encoding='utf-8'))
+    books = [book for book in publication['books'] if book.get('status', 'published') == 'published']
+    by_slug = {book['page'].strip('/').split('/')[-1]: book for book in books}
+    checked = date.fromisoformat(publication['verified_on'])
+    checked_label = f'{checked:%B} {checked.day}, {checked.year}'
+    for file in ROOT.rglob('*.html'):
+        if any(part.startswith('.') for part in file.relative_to(ROOT).parts):
+            continue
+        doc = BeautifulSoup(file.read_text(encoding='utf-8'), 'html.parser')
+        book = by_slug.get(file.parent.name) if file.parent.parent.name == 'books' else None
+        if book:
+            actions = doc.select_one('.book-actions')
+            if actions:
+                for old in actions.select('a[href*="amazon.com"]'):
+                    old.decompose()
+                buttons = ''.join(f'<a class="btn {style}" href="{html.escape(book[key],quote=True)}" target="_blank" rel="noopener" aria-label="{html.escape(book["title"],quote=True)} — {label} on Amazon">{label} on Amazon</a>' for key,label,style in [('kindle','Kindle','btn-accent'),('paperback','Paperback','btn-paper')] if book.get(key))
+                actions.insert(0, BeautifulSoup(buttons,'html.parser'))
+                for old in doc.select('[data-edition-availability]'):
+                    old.decompose()
+                note = doc.new_tag('p', attrs={'class':'edition-availability','data-edition-availability':''})
+                note.string = 'Available now in Kindle and paperback.'
+                actions.insert_after(note)
+        if file in (ROOT / 'index.html', ROOT / 'books/index.html'):
+            section = doc.select_one('.section-head')
+            if section:
+                for old in section.select('.publication-summary'):
+                    old.decompose()
+                summary = doc.new_tag('p', attrs={'class':'publication-summary'})
+                summary.string = 'All eight published books are available in Kindle and paperback.'
+                section.append(summary)
+        if file == ROOT / 'news/index.html':
+            feature = doc.select_one('.news-feature')
+            if feature:
+                stamp = feature.select_one('time')
+                if stamp:
+                    stamp['datetime'] = checked.isoformat()
+                    stamp.string = checked_label
+                    for sibling in list(stamp.next_siblings):
+                        sibling.extract()
+                    stamp.parent.append(' · Publication check')
+                feature.select_one('h2').string = 'Eight frights. Kindle and paperback.'
+                for p in feature.select('p'):
+                    if 'All eight are available on Kindle.' in p.get_text(' ',strip=True):
+                        p.string = 'All eight books are available in Kindle and paperback.'
+                for old in feature.select('[data-paperback-update]'):
+                    old.decompose()
+                note = doc.new_tag('p', attrs={'data-paperback-update':''})
+                note.string = 'Don’t Feed the Statue now has a paperback edition listed on Amazon. The covers for all 20 source books have also been refreshed.'
+                feature.select_one('h2').parent.insert(3,note)
+            for article in doc.select('.news-entry'):
+                heading = article.select_one('.eyebrow')
+                if heading and heading.get_text(' ',strip=True).startswith('Book 8'):
+                    heading.string = 'Book 8 · Kindle and paperback'
+        file.write_text(str(doc), encoding='utf-8', newline='\n')
+    print(f'Updated publication pages: {len(books)} books, {publication["edition_counts"]}.', flush=True)
 
 
 def refresh_versions():
@@ -148,4 +212,5 @@ if __name__ == "__main__":
     if args.book and args.versions_only:parser.error('--book cannot be combined with --versions-only')
     if not args.versions_only:
         export(args.source, set(args.book) if args.book else None)
+    refresh_publication()
     refresh_versions()

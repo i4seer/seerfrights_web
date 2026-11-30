@@ -1,7 +1,7 @@
 /* Cold Light: actual lettering and palette from Seer Frights Books 1–6. */
-@font-face{font-family:Frights;src:url('/assets/fonts/AlegreyaSC-Black.woff?v=925002864793') format('woff');font-weight:900;font-display:swap}
-@font-face{font-family:Charter;src:url('/assets/fonts/Charter-Regular.woff?v=c6f066061a60') format('woff');font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:Charter;src:url('/assets/fonts/Charter-Italic.woff?v=cfd811c37eb0') format('woff');font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:Frights;src:url('/assets/fonts/AlegreyaSC-Black.woff?v=976b186714d5') format('woff');font-weight:900;font-display:swap}
+@font-face{font-family:Charter;src:url('/assets/fonts/Charter-Regular.woff?v=49fdb16ddeb6') format('woff');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:Charter;src:url('/assets/fonts/Charter-Italic.woff?v=160751234331') format('woff');font-weight:400;font-style:italic;font-display:swap}
 :root{--night:#071014;--surface:#0d1a20;--raised:#13242a;--cream:#f5ebd1;--cyan:#6dded8;--brass:#d5b77d;--body:#bac8c8;--muted:#9aadaf;--line:rgba(151,200,203,.2);--serif:Charter,Georgia,'Times New Roman',serif;--display:Frights,Georgia,serif;--sans:ui-sans-serif,system-ui,-apple-system,'Segoe UI',Arial,sans-serif}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:30px}body{margin:0;background:var(--night);color:var(--body);font:400 17px/1.7 var(--serif)}
 img{display:block;max-width:100%;height:auto}picture{display:block}a{color:inherit}button{font:inherit}a:focus-visible,button:focus-visible{outline:3px solid var(--cyan);outline-offset:6px}::selection{background:var(--cyan);color:var(--night)}

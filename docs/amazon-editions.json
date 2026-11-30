@@ -1,5 +1,5 @@
 {
-  "verified_on": "2026-10-22",
+  "verified_on": "2026-11-30",
   "kindle_series": "https://www.amazon.com/dp/B0GRRNLVLQ?binding=kindle_edition",
   "paperback_series": "https://www.amazon.com/dp/B0GRRNLVLQ?binding=paperback",
   "books": [
@@ -8,56 +8,69 @@
       "title": "Don’t Go into the Swamp",
       "page": "/books/dont-go-into-the-swamp/",
       "kindle": "https://www.amazon.com/dp/B0GR9Q28JW",
-      "paperback": "https://www.amazon.com/dp/B0GS9CPVF7"
+      "paperback": "https://www.amazon.com/dp/B0GS9CPVF7",
+      "status": "published"
     },
     {
       "number": 2,
       "title": "The Scarecrows Know Your Name",
       "page": "/books/the-scarecrows-know-your-name/",
       "kindle": "https://www.amazon.com/dp/B0H8WDL283",
-      "paperback": "https://www.amazon.com/dp/B0H8W2TTCB"
+      "paperback": "https://www.amazon.com/dp/B0H8W2TTCB",
+      "status": "published"
     },
     {
       "number": 3,
       "title": "The Mark Spreads",
       "page": "/books/the-mark-spreads/",
       "kindle": "https://www.amazon.com/dp/B0HBR7T6J2",
-      "paperback": "https://www.amazon.com/dp/B0HBQTD5T2"
+      "paperback": "https://www.amazon.com/dp/B0HBQTD5T2",
+      "status": "published"
     },
     {
       "number": 4,
       "title": "Welcome to Camp Sunny Pines",
       "page": "/books/welcome-to-camp-sunny-pines/",
       "kindle": "https://www.amazon.com/dp/B0HC4BL7GR",
-      "paperback": "https://www.amazon.com/dp/B0HC9B8DZS"
+      "paperback": "https://www.amazon.com/dp/B0HC9B8DZS",
+      "status": "published"
     },
     {
       "number": 5,
       "title": "The House That Wasn’t There",
       "page": "/books/the-house-that-wasnt-there/",
       "kindle": "https://www.amazon.com/dp/B0HCCXMDQR",
-      "paperback": "https://www.amazon.com/dp/B0HCHTYCZ7"
+      "paperback": "https://www.amazon.com/dp/B0HCHTYCZ7",
+      "status": "published"
     },
     {
       "number": 6,
       "title": "Say It Three Times",
       "page": "/books/say-it-three-times/",
       "kindle": "https://www.amazon.com/dp/B0H1YM3GS1",
-      "paperback": "https://www.amazon.com/dp/B0HKW5KMDC"
+      "paperback": "https://www.amazon.com/dp/B0HKW5KMDC",
+      "status": "published"
     },
     {
       "number": 7,
       "title": "The Last Bus Home",
       "page": "/books/the-last-bus-home/",
       "kindle": "https://www.amazon.com/dp/B0HMJRS6BF",
-      "paperback": "https://www.amazon.com/dp/B0HMJXF6CS"
+      "paperback": "https://www.amazon.com/dp/B0HMJXF6CS",
+      "status": "published"
     },
     {
       "number": 8,
       "title": "Don’t Feed the Statue",
       "page": "/books/dont-feed-the-statue/",
       "kindle": "https://www.amazon.com/dp/B0HMJR66WS",
-      "paperback": null
+      "paperback": "https://www.amazon.com/dp/B0HMK1WP5Y",
+      "status": "published"
     }
-  ]
+  ],
+  "edition_counts": {
+    "kindle": 8,
+    "paperback": 8
+  },
+  "verification_notes": "Checked both author-supplied Amazon series listings directly in the browser on November 30, 2026. Kindle view lists all eight books with purchase options; paperback view lists all eight paperback product links and Add to cart controls. The paperback edition of Don’t Feed the Statue is now listed as B0HMK1WP5Y. The catalog contains only these eight confirmed published titles; later source-book covers remain artwork assets for future releases."
 }
