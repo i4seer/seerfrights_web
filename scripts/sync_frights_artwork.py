@@ -1,117 +1,116 @@
-"""Export current SEERFRIGHTS artwork and refresh content-versioned local URLs.
-
-Run from any directory: python scripts/sync_frights_artwork.py
-Requires Pillow, fonttools and BeautifulSoup. Does not change source books.
-Published edition links and availability are read from docs/amazon-editions.json.
-"""
+"""Export the Seer Frights web editions from the supplied KDP covers and print backgrounds."""
 from __future__ import annotations
 
 import argparse
-import hashlib
 import html
+import sys
+import hashlib
 import json
 from pathlib import Path
 import re
 import shutil
-import sys
 
-from PIL import Image, ImageDraw, ImageOps
-from fontTools import subset
-from fontTools.ttLib import TTFont
+from PIL import Image, ImageOps
 
 ROOT = Path(__file__).resolve().parents[1]
+DEFAULT_SOURCE = Path("C:/SeerPress/SEERFRIGHTS")
+MANIFEST = ROOT / "data/frights-artwork.json"
+SOURCE_URL = re.compile(
+    r"(?:(?P<host>https?://frights\.i4seer\.com)|(?<![\w/-]))(?P<path>/(?:images|assets)/[^\s\"'<>?(),]+\.(?:webp|jpg|png|css|woff2?)"
+    r"|/style\.css|/site\.js|/favicon(?:\.svg|-\d+x\d+\.png)|/site\.webmanifest)"
+    r"(?:\?v=[a-zA-Z0-9-]+)?"
+)
 
 
-def digest(path):
-    return hashlib.sha256(path.read_bytes()).hexdigest()[:12]
+def sha(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def slugify(title):
-    title = title.lower().replace("’", "").replace("'", "")
-    return re.sub(r"[^a-z0-9]+", "-", title).strip("-")
+def web_url(path):
+    return "/" + path.relative_to(ROOT).as_posix() + "?v=" + sha(path)[:12]
 
 
-def export(source, book_numbers=None):
+def save_webp(image, path, width, quality=87):
+    height = round(width * image.height / image.width)
+    image.resize((width, height), Image.Resampling.LANCZOS).save(path, quality=quality, method=5)
+    return height
+
+
+def collect_inputs(source, selected, catalog, published):
+    if not source.is_dir():
+        raise FileNotFoundError(source)
+    folders = {int(p.name[4:]): p for p in source.glob("book[0-9][0-9]") if p.is_dir()}
+    if not published.issubset(folders):
+        raise ValueError(f"Missing published source folders: {sorted(published - folders.keys())}")
+    if selected and selected - folders.keys():
+        raise ValueError(f"Unknown source book numbers: {sorted(selected - folders.keys())}")
+    inputs = []
+    for number in sorted(selected or folders):
+        folder = folders[number]
+        art = folder / "images-print/background.png"
+        covers = list((folder / "kdp-export").glob("*-cover-front.jpg"))
+        if not art.exists() and not covers and not selected and number not in published:
+            continue
+        if not art.is_file() or len(covers) != 1:
+            raise ValueError(f"{folder.name}: supply one KDP front JPEG and images-print/background.png")
+        slug = covers[0].name.removesuffix("-cover-front.jpg")
+        if number in catalog and catalog[number]["slug"] != slug:
+            raise ValueError(f"{folder.name}: KDP cover slug does not match the catalog")
+        title = re.search(r'^title:\s*"(.+)"\s*$', (folder / "metadata.yaml").read_text(encoding="utf-8-sig"), re.M)
+        if not title:
+            raise ValueError(f"{folder.name}: title missing in metadata.yaml")
+        inputs.append((number, title[1], slug, covers[0], art))
+    return inputs
+
+
+def export(source, selected):
+    catalog = {b["number"]: b for b in json.loads(MANIFEST.read_text(encoding="utf-8"))["books"]}
+    editions = json.loads((ROOT / "docs/amazon-editions.json").read_text(encoding="utf-8"))
+    published = {b["number"] for b in editions["books"] if b.get("status","published") == "published"}
+    inputs = collect_inputs(source, selected, catalog, published)
     images = ROOT / "images"
-    images.mkdir(exist_ok=True)
-    books = sorted(source.glob("book[0-9][0-9]"))
-    previous = {}
-    if book_numbers is not None:
-        if not book_numbers.issubset({int(book.name[4:]) for book in books}):
-            raise ValueError('Unknown source book number')
-        previous = {b['number']: b for b in json.loads((ROOT / 'data/frights-artwork.json').read_text(encoding='utf-8'))['books']}
-    # Validate the whole source set before replacing the website exports.
-    for book in books:
-        if book_numbers is not None and int(book.name[4:]) not in book_numbers:
-            continue
-        for name in ("cover-front.png", "cover-front.jpg", "background-cold-light-master.png"):
-            if not (book / "images-print" / name).is_file():
-                raise FileNotFoundError(book / "images-print" / name)
-    records = []
-    for book in books:
-        if book_numbers is not None and int(book.name[4:]) not in book_numbers:
-            records.append(previous[int(book.name[4:])])
-            continue
-        title = re.search(r'^title:\s*"(.+)"', (book / "metadata.yaml").read_text(encoding="utf-8-sig"), re.M)[1]
-        slug = slugify(title)
-        original = book / "images-print" / "cover-front.png"
-        cover = Image.open(original).convert("RGB")
+    for number, title, slug, front, background in inputs:
         jpeg = images / f"cover-{slug}-front.jpg"
         webp = images / f"cover-{slug}-front-web.webp"
-        shutil.copyfile(book / "images-print" / "cover-front.jpg", jpeg)
-        cover.resize((900, 1440), Image.Resampling.LANCZOS).save(webp, quality=88, method=6)
-        master = book / "images-print" / "background-cold-light-master.png"
-        art = Image.open(master).convert("RGB")
-        landscape = ImageOps.fit(art, (1600, 900), Image.Resampling.LANCZOS, centering=(0.6, 0.58))
-        artwork = images / f"art-{slug}.webp"
-        landscape.save(artwork, quality=87, method=6)
+        art = images / f"art-{slug}.webp"
         thumbnail = images / f"art-{slug}-thumb.webp"
-        ImageOps.fit(art, (480, 300), Image.Resampling.LANCZOS, centering=(0.75, 0.58)).save(thumbnail, quality=85, method=6)
-        if book.name == "book01":
-            hero = ImageOps.fit(art, (1920, 1080), Image.Resampling.LANCZOS, centering=(0.6, 0.58))
-            hero.save(images / "seer-frights-series-hero.webp", quality=90, method=6)
-            hero.save(images / "seer-frights-series-hero.jpg", quality=92, optimize=True)
-            hero.save(ROOT / "assets/seer-collections/seer-frights-20261022.webp", quality=90, method=6)
-        record = {
-            "number": int(book.name[4:]), "title": title, "slug": slug,
-            "source": f"{book.name}/images-print/cover-front.png",
-            "source_sha256": hashlib.sha256(original.read_bytes()).hexdigest(),
-            "source_art": f"{book.name}/images-print/background-cold-light-master.png",
-            "source_art_sha256": hashlib.sha256(master.read_bytes()).hexdigest(),
-            "jpeg": f"/images/{jpeg.name}?v={digest(jpeg)}",
-            "webp": f"/images/{webp.name}?v={digest(webp)}",
-            "artwork": f"/images/{artwork.name}?v={digest(artwork)}",
-            "thumbnail": f"/images/{thumbnail.name}?v={digest(thumbnail)}",
+        shutil.copyfile(front, jpeg)
+        with Image.open(front) as cover:
+            height = save_webp(cover, webp, 900, 90)
+            if number == 1:
+                save_webp(cover, ROOT / "assets/seer-collections/covers/seer-frights.webp", 400)
+        with Image.open(background) as painting:
+            rgb = painting.convert("RGB")
+            # Keep the whole painted spread available to page layouts. The subject is on the right.
+            save_webp(rgb, art, 1600)
+            focus = ImageOps.fit(rgb, (640,400), Image.Resampling.LANCZOS, centering=(0.85, 0.59))
+            focus.save(thumbnail, quality=86, method=5)
+            if number == 1:
+                hero = ImageOps.fit(rgb, (1920,1080), Image.Resampling.LANCZOS)
+                hero.save(images / "seer-frights-series-hero.webp", quality=89, method=5)
+                hero.save(images / "seer-frights-series-hero.jpg", quality=90, optimize=True)
+                for target in (ROOT / "assets/seer-collections").glob("seer-frights-*.webp"):
+                    shutil.copyfile(images / "seer-frights-series-hero.webp", target)
+                social = images / "seer-frights-share.jpg"
+                with Image.open(front) as front_cover:
+                    card = ImageOps.fit(rgb, (1200,630), Image.Resampling.LANCZOS)
+                    poster = front_cover.resize((356,550), Image.Resampling.LANCZOS)
+                    card.paste(poster, (75,40))
+                    card.save(social, quality=89, optimize=True)
+        catalog[number] = {
+            "number": number, "title": title, "slug": slug,
+            "source": front.relative_to(source).as_posix(), "source_sha256": sha(front),
+            "source_art": background.relative_to(source).as_posix(), "source_art_sha256": sha(background),
+            "width": 900, "height": height,
+            "jpeg": web_url(jpeg), "webp": web_url(webp), "artwork": web_url(art), "thumbnail": web_url(thumbnail),
         }
-        records.append(record)
-        print(f"Synced book {record['number']:02}: {title}", flush=True)
-    if book_numbers is not None:
-        (ROOT / "data/frights-artwork.json").write_text(json.dumps({"source": "SEERFRIGHTS", "books": records}, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-        return records
-    for name in ("author", "logo"):
-        image = Image.open(source / "assets" / f"{name}.png").convert("RGB")
-        image.thumbnail((900, 900), Image.Resampling.LANCZOS)
-        image.save(images / f"{name}.webp", quality=90, method=6)
-    fonts = ROOT / "assets/fonts"
-    fonts.mkdir(exist_ok=True)
-    for name in ("AlegreyaSC-Black", "Charter-Regular", "Charter-Italic"):
-        font = TTFont(source / "fonts" / f"{name}.ttf")
-        options = subset.Options()
-        options.flavor = "woff"
-        worker = subset.Subsetter(options=options)
-        worker.populate(unicodes=list(range(0x100)) + list(range(0x2010, 0x2028)) + list(range(0x2190, 0x219A)))
-        worker.subset(font)
-        font.flavor = "woff"
-        font.save(fonts / f"{name}.woff")
-    for license_name in ("AlegreyaSC-OFL.txt", "Charter-LICENSE.txt"):
-        shutil.copyfile(source / "fonts" / license_name, fonts / license_name)
-    (ROOT / "data/frights-artwork.json").write_text(json.dumps({"source": "SEERFRIGHTS", "books": records}, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    icon = Image.new("RGB", (64, 64), "#071014")
-    ImageDraw.Draw(icon).polygon([(18,13),(48,13),(48,21),(27,21),(27,31),(44,31),(44,39),(27,39),(27,54),(18,54)], fill="#6dded8")
-    for size in (16,32):
-        icon.resize((size,size),Image.Resampling.LANCZOS).save(ROOT / f"favicon-{size}x{size}.png")
-    icon.save(ROOT / "favicon.ico", sizes=[(16,16),(32,32),(48,48),(64,64)])
-    return records
+        print(f"Exported {number:02}: {title}", flush=True)
+    if not selected or 1 in selected:
+        for name in ("author","logo"):
+            with Image.open(source / f"book01/images-kindle/{name}.jpg") as image:
+                save_webp(image, images / f"{name}.webp", min(image.width, 900))
+    MANIFEST.write_text(json.dumps({"source":"SEERFRIGHTS","books":[catalog[n] for n in sorted(catalog)]},
+                        ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
 def refresh_publication():
@@ -140,7 +139,7 @@ def refresh_publication():
                 note = doc.new_tag('p', attrs={'class':'edition-availability','data-edition-availability':''})
                 note.string = 'Available now in Kindle and paperback.'
                 actions.insert_after(note)
-        if file in (ROOT / 'index.html', ROOT / 'books/index.html'):
+        if file == ROOT / 'books/index.html':
             section = doc.select_one('.section-head')
             if section:
                 for old in section.select('.publication-summary'):
@@ -165,7 +164,7 @@ def refresh_publication():
                 for old in feature.select('[data-paperback-update]'):
                     old.decompose()
                 note = doc.new_tag('p', attrs={'data-paperback-update':''})
-                note.string = 'Don’t Feed the Statue now has a paperback edition listed on Amazon. The covers for all 20 source books have also been refreshed.'
+                note.string = 'Don’t Feed the Statue now has a paperback edition listed on Amazon. The first eight books can each be read on their own.'
                 feature.select_one('h2').parent.insert(3,note)
             for article in doc.select('.news-entry'):
                 heading = article.select_one('.eyebrow')
@@ -176,40 +175,32 @@ def refresh_publication():
 
 
 def refresh_versions():
-    manifest = ROOT / "data/frights-artwork.json"
-    if manifest.is_file():
-        books = json.loads(manifest.read_text(encoding="utf-8"))["books"]
-        css_path = ROOT / "style.css"
-        css = css_path.read_text(encoding="utf-8")
-        css = re.sub(r'\n/\* Synced book artwork \*/[\s\S]*$', '', css)
-        css += '\n/* Synced book artwork */\n'
-        css += '\n'.join(f'.book-{book["number"]}{{ --book-art:url("{book["artwork"]}") }}' for book in books)
-        css += '\n.book-detail-page .book-title-band{background-image:linear-gradient(90deg,rgba(7,16,20,.97),rgba(7,16,20,.8)),var(--book-art);background-position:center,70% 55%}\n'
-        css_path.write_text(css, encoding="utf-8")
-    # Refresh HTML, CSS and JSON including Open Graph and structured-data images.
-    pattern = re.compile(r'(?P<path>/(?:images|assets)/[^\s\"\'<>?()]+\.(?:webp|jpg|png|woff2|woff)|/style\.css|/site\.js|/favicon\.svg|/site\.webmanifest)(?:\?v=[a-zA-Z0-9-]+)?')
-    # CSS must be finalized before its hash is inserted into HTML.
-    for file in [ROOT / "style.css", *ROOT.rglob("*.html")]:
-        content = file.read_text(encoding="utf-8")
-        if file.suffix == ".html":
-            content = content.replace('name="theme-color" content="#0a0a0b"', 'name="theme-color" content="#071014"')
-            if 'rel="preload" as="font"' not in content:
-                content = content.replace('<link rel="stylesheet" href="/style.css', '<link rel="preload" as="font" href="/assets/fonts/AlegreyaSC-Black.woff" type="font/woff" crossorigin>\n<link rel="stylesheet" href="/style.css')
-        def version(match):
-            local = ROOT / match["path"].lstrip("/")
-            return f'{match["path"]}?v={digest(local)}' if local.is_file() else match[0]
-        updated = pattern.sub(version, content)
-        if updated != file.read_text(encoding="utf-8"):
-            file.write_text(updated, encoding="utf-8")
+    catalog = json.loads(MANIFEST.read_text(encoding="utf-8"))["books"]
+    css_path = ROOT / "style.css"
+    css = css_path.read_text(encoding="utf-8").split("/* Synced book artwork */")[0].rstrip()
+    rules = [f'.book-{b["number"]} {{ --book-art: url("{b["artwork"]}"); }}' for b in catalog]
+    css_path.write_text(css + "\n\n/* Synced book artwork */\n" + "\n".join(rules) + "\n", encoding="utf-8")
+    def version(match):
+        local = ROOT / match["path"].lstrip("/")
+        return (match["host"] or "") + web_url(local) if local.is_file() else match[0]
+    # Update leaf styles before the main stylesheet, manifest and final HTML references.
+    for file in [*sorted((ROOT/"assets").rglob("*.css")), css_path, ROOT/"site.webmanifest", *sorted(ROOT.rglob("*.html"))]:
+        if any(part.startswith(".") for part in file.relative_to(ROOT).parts):
+            continue
+        old = file.read_text(encoding="utf-8")
+        new = SOURCE_URL.sub(version, old)
+        if new != old:
+            file.write_text(new, encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--source", type=Path, default=ROOT.parent / "SEERFRIGHTS")
+    parser.add_argument("--source", type=Path, default=DEFAULT_SOURCE)
     parser.add_argument("--versions-only", action="store_true")
-    parser.add_argument("--book", type=int, action="append", help="Refresh only this book number; repeat to select more than one")
+    parser.add_argument("--book", type=int, action="append", help="Select a book number; repeat for additional books")
     args = parser.parse_args()
-    if args.book and args.versions_only:parser.error('--book cannot be combined with --versions-only')
+    if args.book and args.versions_only:
+        parser.error("--book cannot be combined with --versions-only")
     if not args.versions_only:
         export(args.source, set(args.book) if args.book else None)
     refresh_publication()

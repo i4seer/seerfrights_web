@@ -1,37 +1,18 @@
 # Seer Frights website
 
-Static production site for `frights.i4seer.com`.
+Static publisher site for frights.i4seer.com.
 
-## Current refresh — November 30, 2026
+## Painted cover editions
 
-The two author-supplied Amazon series listings were checked directly in the
-browser. All eight listed books have Kindle purchase options and paperback
-product links with Add to cart controls. Don’t Feed the Statue now links directly
-to paperback ASIN B0HMK1WP5Y. Every book page offers its confirmed editions;
-the home and Books pages describe the eight published books as available in
-both formats. News reflects the current check and the new paperback link.
+The eight published books use the front JPEGs from each book's KDP export and the text-free paintings in its print folder. The web covers retain their paperback proportions. The home page, book pages, catalog, About, News and 404 page use the night-green, lantern amber and ivory palette from the books. The reading panels use a light paper background.
 
-All 20 source-book front covers, JPEG copies, landscape artwork, and thumbnails
-are refreshed from `C:/SEERFRIGHTS/bookNN/images-print`. The catalog continues to
-show the eight confirmed published titles. Asset provenance is stored in
-`data/frights-artwork.json`; edition URLs and publication evidence are stored in
-`docs/amazon-editions.json`.
+Source books are in C:/SeerPress/SEERFRIGHTS. Run the artwork sync from the website folder with Python and Pillow. BeautifulSoup is required for the publication pages and may be installed in this site's .runtime or the adjacent SEERWORLDS_WEB/.runtime.
 
-`python scripts/sync_frights_artwork.py --source C:/SEERFRIGHTS` refreshes artwork,
-publication pages, and cache-versioned URLs. `--versions-only` refreshes publication
-pages and URL versions using the existing artwork. Requires Pillow, fonttools,
-and BeautifulSoup. BeautifulSoup may be installed into this site's `.runtime`
-folder; the local Worlds runtime is also supported. Source books are never changed
-or rebuilt. GitHub, deployment, and validation remain with the owner.
+    python scripts/sync_frights_artwork.py
+    python scripts/sync_frights_artwork.py --book 3
+    python scripts/sync_frights_artwork.py --versions-only
 
-## Deploy
-Upload the contents of this folder to the web root. The site uses root-relative links and clean directory URLs.
-
-## Design
-The site follows the current Cold Light covers for Books 1–6: near-black blue surfaces, lantern cyan (`#6dded8`), aged cream (`#f5ebd1`), restrained brass, and the same Alegreya SC Black title font and Charter reading font used in the books. All fonts are local, with licenses in `assets/fonts/`.
-
-## Content
-Books 1–8 are included and marked Available now. Kindle and paperback editions are verified for all eight, checked November 30, 2026. See [verified Amazon editions](docs/amazon-editions.json).
+The sync exports new paintings where present. Unpublished books 9–20 have no new artwork in this source tree, so their previous files and manifest entries remain available. The source paths and fingerprints for each edition are in data/frights-artwork.json. Purchase links are read from docs/amazon-editions.json. Family navigation and publisher discovery use the shared Seer Press destinations.
 
 ## 2026-10-26 artwork and theme refresh
 
