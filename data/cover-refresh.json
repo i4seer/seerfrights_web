@@ -1,0 +1,631 @@
+{
+  "refreshed_at": "2026-12-29T10:06:22.098953-05:00",
+  "source": "C:\\SeerPress\\SEERFRIGHTS",
+  "series": "seer-frights",
+  "updated_books": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "retained_books_without_new_exports": [
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+  ],
+  "assets": [
+    {
+      "book": 1,
+      "kind": "cover",
+      "source": "C:\\SeerPress\\SEERFRIGHTS\\book01\\kdp-export\\don-t-go-into-the-swamp-cover-front.jpg",
+      "source_sha256": "6f41339e7a62ad8bbca85dc0dce443f9e918e57100916e7e5086b5511d515807",
+      "asset": "assets/seer-collections/covers/seer-frights.webp",
+      "sha256": "baf35d7d39a8387bea15d1964b749ec54eb7090f1c50b184f4bd83935d59c8b6",
+      "size": [
+        400,
+        618
+      ]
+    },
+    {
+      "book": 1,
+      "kind": "scene",
+      "source": "C:\\SeerPress\\SEERFRIGHTS\\book01\\images-print\\background.png",
+      "source_sha256": "5d75b5b5141983c5d60501483de6625abf2414c1b75e409b629c38ef5e59f957",
+      "asset": "assets/seer-collections/seer-frights-20261022.webp",
+      "sha256": "b917ddf12f60333b0e514f29c38cf9c0e7d81a140789365eb64b29d9d56ef11f",
+      "size": [
+        1920,
+        1080
+      ]
+    },
+    {
+      "book": 1,
+      "kind": "scene",
+      "source": "C:\\SeerPress\\SEERFRIGHTS\\book01\\images-print\\background.png",
+      "source_sha256": "5d75b5b5141983c5d60501483de6625abf2414c1b75e409b629c38ef5e59f957",
+      "asset": "assets/seer-collections/seer-frights-20261026.webp",
+      "sha256": "b917ddf12f60333b0e514f29c38cf9c0e7d81a140789365eb64b29d9d56ef11f",
+      "size": [
+        1920,
+        1080
+      ]
+    },
+    {
+      "book": 10,
+      "kind": "scene",
+      "source": "C:\\SeerPress\\SEERFRIGHTS\\book10\\images-print\\background.png",
+      "source_sha256": "0f48fc6329e24a8320c551469de383c4ef2c427fb38de9cc6395361b7dcefb4c",
+      "asset": "images/art-beware-the-tide-pools-thumb.webp",
+      "sha256": "1b9d949464e4adf28392158d2103835ab903412cf13b8e2c73198ecaa38212a5",
+      "size": [
+        480,
+        300
+      ]
+    },
+    {
+      "book": 10,
+      "kind": "scene",
+      "source": "C:\\SeerPress\\SEERFRIGHTS\\book10\\images-print\\background.png",
+      "source_sha256": "0f48fc6329e24a8320c551469de383c4ef2c427fb38de9cc6395361b7dcefb4c",
+      "asset": "images/art-beware-the-tide-pools.webp",
+      "sha256": "efa3097d5b54539d77253c074010b8b9321a17d441525ca77e75d165363cc1f9",
+      "size": [
+        1600,
+        900
+      ]
+    },
+    {
+      "book": 8,
+      "kind": "scene",
+      "source": "C:\\SeerPress\\SEERFRIGHTS\\book08\\images-print\\background.png",
+      "source_sha256": "25d903a48a99746887cb4b264e8c13e97e690df9a8b7ff821bebd687ba69b393",
+      "asset": "images/art-dont-feed-the-statue-thumb.webp",
+      "sha256": "23b22fd5ac0943d7fd043fa419546d1c96929d06def4269b7736786f0ba26b6f",
+      "size": [
+        640,
+        400
+      ]
+    },
+    {
+      "book": 8,
+      "kind": "scene",
+      "source": "C:\\SeerPress\\SEERFRIGHTS\\book08\\images-print\\background.png",
+      "source_sha256": "25d903a48a99746887cb4b264e8c13e97e690df9a8b7ff821bebd687ba69b393",
+      "asset": "images/art-dont-feed-the-statue.webp",
+      "sha256": "c5d35d0a4f9133e0c203319d230cd1e4d9574bcd2a25019393e796c7d335a02b",
+      "size": [
+        1600,
+        1181
+      ]
+    },
+    {
+      "book": 1,
+      "kind": "scene",
+      "source": "C:\\SeerPress\\SEERFRIGHTS\\book01\\images-print\\background.png",
+      "source_sha256": "5d75b5b5141983c5d60501483de6625abf2414c1b75e409b629c38ef5e59f957",
+      "asset": "images/art-dont-go-into-the-swamp-thumb.webp",
+      "sha256": "10e23761bb2e1b8f06f4e8571577637b6832c98137d1a3376d3271ea26fbfb33",
+      "size": [
+        640,
+        400
+      ]
+    },
+    {
+      "book": 1,
+      "kind": "scene",
+      "source": "C:\\SeerPress\\SEERFRIGHTS\\book01\\images-print\\background.png",
+      "source_sha256": "5d75b5b5141983c5d60501483de6625abf2414c1b75e409b629c38ef5e59f957",
+      "asset": "images/art-dont-go-into-the-swamp.webp",
+      "sha256": "2cfb1b9546c00025fea14198ff22af3b13b5302614f58296f28e3dfb41e800b7",
+      "size": [
+        1600,
+        900
+      ]
+    },
+    {
+      "book": 11,
+      "kind": "scene",
+      "source": "C:\\SeerPress\\SEERFRIGHTS\\book11\\images-print\\background.png",
+      "source_sha256": "1addb799a0ddd48ea347a940e4ed354a314654992498061119a39c3d9fba75b7",
+      "asset": "images/art-dont-wake-the-exhibit-thumb.webp",
+      "sha256": "f5bf38504d957208a36d8b73ecdc2fe7bd6ce4e5cf1d6d6ebf8968b1787d7370",
+      "size": [
+        480,
+        300
+      ]
+    },
+    {
+      "book": 11,
+      "kind": "scene",
+      "source": "C:\\SeerPress\\SEERFRIGHTS\\book11\\images-print\\background.png",
+      "source_sha256": "1addb799a0ddd48ea347a940e4ed354a314654992498061119a39c3d9fba75b7",
+      "asset": "images/art-dont-wake-the-exhibit.webp",
+      "sha256": "f893225244a063328a09270b4120734fe409bc3884b9d2c12afe36a74eebb69b",
+      "size": [
+        1600,
+        900
+      ]
+    },
+    {
+      "book": 6,
+      "kind": "scene",
+      "source": "C:\\SeerPress\\SEERFRIGHTS\\book06\\images-print\\background.png",
+      "source_sha256": "0e03c3d2ab558c7f3b976608a1dab4ac2fda3105740d07ef3ec32bcc7ef41744",
+      "asset": "images/art-say-it-three-times-thumb.webp",
+      "sha256": "31f9427a884e6baa32d5b33497bf26dca3c1ea0aa7c41e90987e333b2fef672f",
+      "size": [
+        640,
+        400
+      ]
+    },
+    {
+      "book": 6,
+      "kind": "scene",
+      "source": "C:\\SeerPress\\SEERFRIGHTS\\book06\\images-print\\background.png",
+      "source_sha256": "0e03c3d2ab558c7f3b976608a1dab4ac2fda3105740d07ef3ec32bcc7ef41744",
+      "asset": "images/art-say-it-three-times.webp",
+      "sha256": "97ab576439ade9b77393356652a199bb828d3824165ac38aa5cf19be6ec308ca",
+      "size": [
+        1600,
+        1180
+      ]
+    },
+    {
+      "book": 5,
+      "kind": "scene",
+      "source": "C:\\SeerPress\\SEERFRIGHTS\\book05\\images-print\\background.png",
+      "source_sha256": "324f2074e6ba15fa23bad8028f4ba3fd6848172c9fcf02c5d63352975e854b64",
+      "asset": "images/art-the-house-that-wasnt-there-thumb.webp",
+      "sha256": "b80f5cacdd07724d964dd5b4fe75a3e842735ee84e916e0ef73e199b85e041bb",
+      "size": [
+        640,
+        400
+      ]
+    },
+    {
+      "book": 5,
+      "kind": "scene",
+      "source": "C:\\SeerPress\\SEERFRIGHTS\\book05\\images-print\\background.png",
+      "source_sha256": "324f2074e6ba15fa23bad8028f4ba3fd6848172c9fcf02c5d63352975e854b64",
+      "asset": "images/art-the-house-that-wasnt-there.webp",
+      "sha256": "b751fc8840e212873a926a41e38d0415ad2eff6d51b23b3d221adf8e595c40a1",
+      "size": [
+        1600,
+        1174
+      ]
+    },
+    {
+      "book": 7,
+      "kind": "scene",
+      "source": "C:\\SeerPress\\SEERFRIGHTS\\book07\\images-print\\background.png",
+      "source_sha256": "fd7d856a5a3362a26451634e6d81119e7920f18f28edd6af86094005883a05eb",
+      "asset": "images/art-the-last-bus-home-thumb.webp",
+      "sha256": "6822c6e34442a0271bfb15a1859fb8607715b042b6c159e8cfc944f042a86555",
+      "size": [
+        640,
+        400
+      ]
+    },
+    {
+      "book": 7,
+      "kind": "scene",
+      "source": "C:\\SeerPress\\SEERFRIGHTS\\book07\\images-print\\background.png",
+      "source_sha256": "fd7d856a5a3362a26451634e6d81119e7920f18f28edd6af86094005883a05eb",
+      "asset": "images/art-the-last-bus-home.webp",
+      "sha256": "0ecd5156022d46e6a8bd16e59fb481c203c74b812b36500dcabdf0d91cd7b608",
+      "size": [
+        1600,
+        1180
+      ]
+    },
+    {
+      "book": 3,
+      "kind": "scene",
+      "source": "C:\\SeerPress\\SEERFRIGHTS\\book03\\images-print\\background.png",
+      "source_sha256": "688238721fdc8d37357bddc42855f35f2f0cd6a08f98985463a367ba5e81bec3",
+      "asset": "images/art-the-mark-spreads-thumb.webp",
+      "sha256": "1b55e36ba910788e9033af4032d34bdf097d0a681e6402d2a0a9b01a9c2c6a0d",
+      "size": [
+        640,
+        400
+      ]
+    },
+    {
+      "book": 3,
+      "kind": "scene",
+      "source": "C:\\SeerPress\\SEERFRIGHTS\\book03\\images-print\\background.png",
+      "source_sha256": "688238721fdc8d37357bddc42855f35f2f0cd6a08f98985463a367ba5e81bec3",
+      "asset": "images/art-the-mark-spreads.webp",
+      "sha256": "1d41a61a7398e9241984df4dc55d8160ca515c0f1a7dff2493c71dca35cba086",
+      "size": [
+        1600,
+        1181
+      ]
+    },
+    {
+      "book": 2,
+      "kind": "scene",
+      "source": "C:\\SeerPress\\SEERFRIGHTS\\book02\\images-print\\background.png",
+      "source_sha256": "f4cf0a1aaffde4a9fa036856966bafc4d4030045ac8d6746218d26e0b9c645f4",
+      "asset": "images/art-the-scarecrows-know-your-name-thumb.webp",
+      "sha256": "d959bfe67b091883c66988f54a38396ecae2a9ef28bbc26a4fc1f308a909a1c3",
+      "size": [
+        640,
+        400
+      ]
+    },
+    {
+      "book": 2,
+      "kind": "scene",
+      "source": "C:\\SeerPress\\SEERFRIGHTS\\book02\\images-print\\background.png",
+      "source_sha256": "f4cf0a1aaffde4a9fa036856966bafc4d4030045ac8d6746218d26e0b9c645f4",
+      "asset": "images/art-the-scarecrows-know-your-name.webp",
+      "sha256": "7bea9c1ec40107a7fd1bb32c5480995aed2526230d78cabdeae5695fadae0ae2",
+      "size": [
+        1600,
+        1178
+      ]
+    },
+    {
+      "book": 9,
+      "kind": "scene",
+      "source": "C:\\SeerPress\\SEERFRIGHTS\\book09\\images-print\\background.png",
+      "source_sha256": "f8a0f7f86559b6f317027922f874fb80c5f1163a146e226759077a2878649e7c",
+      "asset": "images/art-the-substitute-thumb.webp",
+      "sha256": "b1fa622743ef7f9243df6e5a5385110c058b10d0ba545922150fdd775673d98f",
+      "size": [
+        480,
+        300
+      ]
+    },
+    {
+      "book": 9,
+      "kind": "scene",
+      "source": "C:\\SeerPress\\SEERFRIGHTS\\book09\\images-print\\background.png",
+      "source_sha256": "f8a0f7f86559b6f317027922f874fb80c5f1163a146e226759077a2878649e7c",
+      "asset": "images/art-the-substitute.webp",
+      "sha256": "b250991327cc87a317c23c8b54db9b57841601a9961373d6d52fbeddb25f0680",
+      "size": [
+        1600,
+        900
+      ]
+    },
+    {
+      "book": 4,
+      "kind": "scene",
+      "source": "C:\\SeerPress\\SEERFRIGHTS\\book04\\images-print\\background.png",
+      "source_sha256": "f9587cb81937a947cbca1dfe3a5513d70340410f59fb67343c21ddf137e5e809",
+      "asset": "images/art-welcome-to-camp-sunny-pines-thumb.webp",
+      "sha256": "68fa8d2bfa8afb2a06ff643ed2e0783a0bf939296c69f323ab4df68d9661e4e0",
+      "size": [
+        640,
+        400
+      ]
+    },
+    {
+      "book": 4,
+      "kind": "scene",
+      "source": "C:\\SeerPress\\SEERFRIGHTS\\book04\\images-print\\background.png",
+      "source_sha256": "f9587cb81937a947cbca1dfe3a5513d70340410f59fb67343c21ddf137e5e809",
+      "asset": "images/art-welcome-to-camp-sunny-pines.webp",
+      "sha256": "914a0c194b2bcdd8251695caddc159776805b5a42c02cc27eb9ba2341bee5e62",
+      "size": [
+        1600,
+        1176
+      ]
+    },
+    {
+      "book": 10,
+      "kind": "cover",
+      "source": "C:\\SeerPress\\SEERFRIGHTS\\book10\\kdp-export\\beware-the-tide-pools-cover-front.jpg",
+      "source_sha256": "f36c2ea6d6ba6a99466d7586aaf34a894f137046173b6d58eac6ccf28c99b2ab",
+      "asset": "images/cover-beware-the-tide-pools-front-web.webp",
+      "sha256": "9d8826a135f4a3c232636fa0335006b00f60c061b17582e2f9be517cb1ad1939",
+      "size": [
+        900,
+        1389
+      ]
+    },
+    {
+      "book": 10,
+      "kind": "cover",
+      "source": "C:\\SeerPress\\SEERFRIGHTS\\book10\\kdp-export\\beware-the-tide-pools-cover-front.jpg",
+      "source_sha256": "f36c2ea6d6ba6a99466d7586aaf34a894f137046173b6d58eac6ccf28c99b2ab",
+      "asset": "images/cover-beware-the-tide-pools-front.jpg",
+      "sha256": "f36c2ea6d6ba6a99466d7586aaf34a894f137046173b6d58eac6ccf28c99b2ab",
+      "size": [
+        1600,
+        2470
+      ]
+    },
+    {
+      "book": 8,
+      "kind": "cover",
+      "source": "C:\\SeerPress\\SEERFRIGHTS\\book08\\kdp-export\\don-t-feed-the-statue-cover-front.jpg",
+      "source_sha256": "e1c84fdd20983e5dba5700eb03cff97b3840ad2169b213b6880cde2d5161056c",
+      "asset": "images/cover-dont-feed-the-statue-front-web.webp",
+      "sha256": "eca3881528c0e4fcc1cf9c4cff01bb68c85bf0182ec89cf266f438507839ce9b",
+      "size": [
+        900,
+        1389
+      ]
+    },
+    {
+      "book": 8,
+      "kind": "cover",
+      "source": "C:\\SeerPress\\SEERFRIGHTS\\book08\\kdp-export\\don-t-feed-the-statue-cover-front.jpg",
+      "source_sha256": "e1c84fdd20983e5dba5700eb03cff97b3840ad2169b213b6880cde2d5161056c",
+      "asset": "images/cover-dont-feed-the-statue-front.jpg",
+      "sha256": "e1c84fdd20983e5dba5700eb03cff97b3840ad2169b213b6880cde2d5161056c",
+      "size": [
+        1600,
+        2470
+      ]
+    },
+    {
+      "book": 1,
+      "kind": "cover",
+      "source": "C:\\SeerPress\\SEERFRIGHTS\\book01\\kdp-export\\don-t-go-into-the-swamp-cover-front.jpg",
+      "source_sha256": "6f41339e7a62ad8bbca85dc0dce443f9e918e57100916e7e5086b5511d515807",
+      "asset": "images/cover-dont-go-into-the-swamp-front-web.webp",
+      "sha256": "9a4cc0a5113da6267439e732893c951dd03a52a5b17d8f5864de1ee5cc92bb60",
+      "size": [
+        900,
+        1389
+      ]
+    },
+    {
+      "book": 1,
+      "kind": "cover",
+      "source": "C:\\SeerPress\\SEERFRIGHTS\\book01\\kdp-export\\don-t-go-into-the-swamp-cover-front.jpg",
+      "source_sha256": "6f41339e7a62ad8bbca85dc0dce443f9e918e57100916e7e5086b5511d515807",
+      "asset": "images/cover-dont-go-into-the-swamp-front.jpg",
+      "sha256": "6f41339e7a62ad8bbca85dc0dce443f9e918e57100916e7e5086b5511d515807",
+      "size": [
+        1600,
+        2470
+      ]
+    },
+    {
+      "book": 11,
+      "kind": "cover",
+      "source": "C:\\SeerPress\\SEERFRIGHTS\\book11\\kdp-export\\don-t-wake-the-exhibit-cover-front.jpg",
+      "source_sha256": "2f240cc17acac00e86f5942302e0daec913d04038bb07077d1e9c091988030a9",
+      "asset": "images/cover-dont-wake-the-exhibit-front-web.webp",
+      "sha256": "923488676367e67231fb046243f82ba56217e0ba45390590305a6a2b28ed3469",
+      "size": [
+        900,
+        1389
+      ]
+    },
+    {
+      "book": 11,
+      "kind": "cover",
+      "source": "C:\\SeerPress\\SEERFRIGHTS\\book11\\kdp-export\\don-t-wake-the-exhibit-cover-front.jpg",
+      "source_sha256": "2f240cc17acac00e86f5942302e0daec913d04038bb07077d1e9c091988030a9",
+      "asset": "images/cover-dont-wake-the-exhibit-front.jpg",
+      "sha256": "2f240cc17acac00e86f5942302e0daec913d04038bb07077d1e9c091988030a9",
+      "size": [
+        1600,
+        2470
+      ]
+    },
+    {
+      "book": 6,
+      "kind": "cover",
+      "source": "C:\\SeerPress\\SEERFRIGHTS\\book06\\kdp-export\\say-it-three-times-cover-front.jpg",
+      "source_sha256": "369865376b6490d7e66ae77c1007a599417837bc5898723005b7afcb61b7d083",
+      "asset": "images/cover-say-it-three-times-front-web.webp",
+      "sha256": "2b6ac7efcf05ca8aca665e832273c40bb0d8bab56d2d7bb57ece8dd184dae23a",
+      "size": [
+        900,
+        1389
+      ]
+    },
+    {
+      "book": 6,
+      "kind": "cover",
+      "source": "C:\\SeerPress\\SEERFRIGHTS\\book06\\kdp-export\\say-it-three-times-cover-front.jpg",
+      "source_sha256": "369865376b6490d7e66ae77c1007a599417837bc5898723005b7afcb61b7d083",
+      "asset": "images/cover-say-it-three-times-front.jpg",
+      "sha256": "369865376b6490d7e66ae77c1007a599417837bc5898723005b7afcb61b7d083",
+      "size": [
+        1600,
+        2470
+      ]
+    },
+    {
+      "book": 5,
+      "kind": "cover",
+      "source": "C:\\SeerPress\\SEERFRIGHTS\\book05\\kdp-export\\the-house-that-wasn-t-there-cover-front.jpg",
+      "source_sha256": "09bc7ec178710a72660e30f6be8ab95d3a7448cde17a6695654dc5f138d1a159",
+      "asset": "images/cover-the-house-that-wasnt-there-front-web.webp",
+      "sha256": "3dfa3ae46c2f43ed162240ff41e741469cb7a19205f35fd1086e89a00893dafa",
+      "size": [
+        900,
+        1389
+      ]
+    },
+    {
+      "book": 5,
+      "kind": "cover",
+      "source": "C:\\SeerPress\\SEERFRIGHTS\\book05\\kdp-export\\the-house-that-wasn-t-there-cover-front.jpg",
+      "source_sha256": "09bc7ec178710a72660e30f6be8ab95d3a7448cde17a6695654dc5f138d1a159",
+      "asset": "images/cover-the-house-that-wasnt-there-front.jpg",
+      "sha256": "09bc7ec178710a72660e30f6be8ab95d3a7448cde17a6695654dc5f138d1a159",
+      "size": [
+        1600,
+        2470
+      ]
+    },
+    {
+      "book": 7,
+      "kind": "cover",
+      "source": "C:\\SeerPress\\SEERFRIGHTS\\book07\\kdp-export\\the-last-bus-home-cover-front.jpg",
+      "source_sha256": "7f28dc22302cae3390307a1ae47ed6b04909b4331b075d67b9d960ec2957c58e",
+      "asset": "images/cover-the-last-bus-home-front-web.webp",
+      "sha256": "e19b31cec5d550fb213b605782ae322df746bb632fc93fbb3ac125407e6f7edf",
+      "size": [
+        900,
+        1389
+      ]
+    },
+    {
+      "book": 7,
+      "kind": "cover",
+      "source": "C:\\SeerPress\\SEERFRIGHTS\\book07\\kdp-export\\the-last-bus-home-cover-front.jpg",
+      "source_sha256": "7f28dc22302cae3390307a1ae47ed6b04909b4331b075d67b9d960ec2957c58e",
+      "asset": "images/cover-the-last-bus-home-front.jpg",
+      "sha256": "7f28dc22302cae3390307a1ae47ed6b04909b4331b075d67b9d960ec2957c58e",
+      "size": [
+        1600,
+        2470
+      ]
+    },
+    {
+      "book": 3,
+      "kind": "cover",
+      "source": "C:\\SeerPress\\SEERFRIGHTS\\book03\\kdp-export\\the-mark-spreads-cover-front.jpg",
+      "source_sha256": "f9c72d6568b3de6cde3fdf0b5ac4e03d9c2b8a0b355d069b854a3464f2b2918c",
+      "asset": "images/cover-the-mark-spreads-front-web.webp",
+      "sha256": "620f8ada2fc5dd4c887433f89f4a42903dabee4dd5a671ae964d797e3c0ce64a",
+      "size": [
+        900,
+        1389
+      ]
+    },
+    {
+      "book": 3,
+      "kind": "cover",
+      "source": "C:\\SeerPress\\SEERFRIGHTS\\book03\\kdp-export\\the-mark-spreads-cover-front.jpg",
+      "source_sha256": "f9c72d6568b3de6cde3fdf0b5ac4e03d9c2b8a0b355d069b854a3464f2b2918c",
+      "asset": "images/cover-the-mark-spreads-front.jpg",
+      "sha256": "f9c72d6568b3de6cde3fdf0b5ac4e03d9c2b8a0b355d069b854a3464f2b2918c",
+      "size": [
+        1600,
+        2470
+      ]
+    },
+    {
+      "book": 2,
+      "kind": "cover",
+      "source": "C:\\SeerPress\\SEERFRIGHTS\\book02\\kdp-export\\the-scarecrows-know-your-name-cover-front.jpg",
+      "source_sha256": "7465c1a5f2456ce0dac2f39fbbc2eba04dc9d1728a284e410b27fe25f13ba819",
+      "asset": "images/cover-the-scarecrows-know-your-name-front-web.webp",
+      "sha256": "a55fe8c57dd01095fe5460232531b4b7e681da24f48794c789218733371f4e14",
+      "size": [
+        900,
+        1389
+      ]
+    },
+    {
+      "book": 2,
+      "kind": "cover",
+      "source": "C:\\SeerPress\\SEERFRIGHTS\\book02\\kdp-export\\the-scarecrows-know-your-name-cover-front.jpg",
+      "source_sha256": "7465c1a5f2456ce0dac2f39fbbc2eba04dc9d1728a284e410b27fe25f13ba819",
+      "asset": "images/cover-the-scarecrows-know-your-name-front.jpg",
+      "sha256": "7465c1a5f2456ce0dac2f39fbbc2eba04dc9d1728a284e410b27fe25f13ba819",
+      "size": [
+        1600,
+        2470
+      ]
+    },
+    {
+      "book": 9,
+      "kind": "cover",
+      "source": "C:\\SeerPress\\SEERFRIGHTS\\book09\\kdp-export\\the-substitute-cover-front.jpg",
+      "source_sha256": "0083f06d8e4919ef5fe0beea961381decb6c8cf91041576fc2fbddd6f7e6d978",
+      "asset": "images/cover-the-substitute-front-web.webp",
+      "sha256": "d086e963ec34b428fd1640569e016e94bb663458ccafe0b0837cf147c5adf280",
+      "size": [
+        900,
+        1389
+      ]
+    },
+    {
+      "book": 9,
+      "kind": "cover",
+      "source": "C:\\SeerPress\\SEERFRIGHTS\\book09\\kdp-export\\the-substitute-cover-front.jpg",
+      "source_sha256": "0083f06d8e4919ef5fe0beea961381decb6c8cf91041576fc2fbddd6f7e6d978",
+      "asset": "images/cover-the-substitute-front.jpg",
+      "sha256": "0083f06d8e4919ef5fe0beea961381decb6c8cf91041576fc2fbddd6f7e6d978",
+      "size": [
+        1600,
+        2470
+      ]
+    },
+    {
+      "book": 4,
+      "kind": "cover",
+      "source": "C:\\SeerPress\\SEERFRIGHTS\\book04\\kdp-export\\welcome-to-camp-sunny-pines-cover-front.jpg",
+      "source_sha256": "6dead115c79e3f7c582a89176c0ae4eb672ea65326ea5cd506883093b2356148",
+      "asset": "images/cover-welcome-to-camp-sunny-pines-front-web.webp",
+      "sha256": "463a5427794ce7c53b8a8e12a5d88537e8100a22e490a581eba662573c7bbab1",
+      "size": [
+        900,
+        1389
+      ]
+    },
+    {
+      "book": 4,
+      "kind": "cover",
+      "source": "C:\\SeerPress\\SEERFRIGHTS\\book04\\kdp-export\\welcome-to-camp-sunny-pines-cover-front.jpg",
+      "source_sha256": "6dead115c79e3f7c582a89176c0ae4eb672ea65326ea5cd506883093b2356148",
+      "asset": "images/cover-welcome-to-camp-sunny-pines-front.jpg",
+      "sha256": "6dead115c79e3f7c582a89176c0ae4eb672ea65326ea5cd506883093b2356148",
+      "size": [
+        1600,
+        2470
+      ]
+    },
+    {
+      "book": 1,
+      "kind": "scene",
+      "source": "C:\\SeerPress\\SEERFRIGHTS\\book01\\images-print\\background.png",
+      "source_sha256": "5d75b5b5141983c5d60501483de6625abf2414c1b75e409b629c38ef5e59f957",
+      "asset": "images/seer-frights-series-hero.jpg",
+      "sha256": "f2aa8bc66cd44544f4dc949c46da418c64ab6ec3fa6edc8328adedc81b2aec5d",
+      "size": [
+        1920,
+        1080
+      ]
+    },
+    {
+      "book": 1,
+      "kind": "scene",
+      "source": "C:\\SeerPress\\SEERFRIGHTS\\book01\\images-print\\background.png",
+      "source_sha256": "5d75b5b5141983c5d60501483de6625abf2414c1b75e409b629c38ef5e59f957",
+      "asset": "images/seer-frights-series-hero.webp",
+      "sha256": "b917ddf12f60333b0e514f29c38cf9c0e7d81a140789365eb64b29d9d56ef11f",
+      "size": [
+        1920,
+        1080
+      ]
+    },
+    {
+      "book": 1,
+      "kind": "social",
+      "source": "C:\\SeerPress\\SEERFRIGHTS\\book01\\kdp-export\\don-t-go-into-the-swamp-cover-front.jpg",
+      "source_sha256": "6f41339e7a62ad8bbca85dc0dce443f9e918e57100916e7e5086b5511d515807",
+      "asset": "images/seer-frights-share.jpg",
+      "sha256": "f828c925ad69978abbaa6229e5d4763a290551046650f2c4cb03e73fab0c9d71",
+      "size": [
+        1200,
+        630
+      ]
+    }
+  ]
+}

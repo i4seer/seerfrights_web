@@ -28,7 +28,7 @@
   --serif: Charter, Georgia, 'Times New Roman', serif;
   --display: 'Frights Slab', Georgia, serif;
   --sans: 'Segoe UI', system-ui, Arial, sans-serif;
-  --scene: url('/images/seer-frights-series-hero.webp?v=05c36ca9c488');
+  --scene: url('/images/seer-frights-series-hero.webp?v=b917ddf12f60');
 }
 * { box-sizing: border-box; }
 body { margin: 0; color: var(--ink); background: var(--paper); font: 1.08rem/1.65 var(--serif); }
@@ -126,10 +126,10 @@ h1, h2, h3 { line-height: 1.1; text-wrap: balance; }
 .sub-hero h1,.lost-page h1 { font:400 clamp(2.6rem,5vw,5rem)/1.02 var(--display); letter-spacing:-.048em; margin:0 0 14px; max-width:18ch; }
 .sub-hero p:not(.eyebrow),.lost-page p:not(.eyebrow) { max-width:50ch; margin-bottom:0; line-height:1.5; color:#f5ebd8; }
 .catalog-amazon,.lost-page .btn-row { margin-top:21px; }
-.catalog-page { --scene:url('/images/art-the-scarecrows-know-your-name.webp?v=d827098fd8bc'); }
-.about-page { --scene:url('/images/art-welcome-to-camp-sunny-pines.webp?v=c15f57d509d1'); }
-.news-page { --scene:url('/images/art-the-last-bus-home.webp?v=9cf96667a471'); }
-.error-page { --scene:url('/images/art-the-house-that-wasnt-there.webp?v=54229de5da47'); }
+.catalog-page { --scene:url('/images/art-the-scarecrows-know-your-name.webp?v=7bea9c1ec401'); }
+.about-page { --scene:url('/images/art-welcome-to-camp-sunny-pines.webp?v=914a0c194b2b'); }
+.news-page { --scene:url('/images/art-the-last-bus-home.webp?v=0ecd5156022d'); }
+.error-page { --scene:url('/images/art-the-house-that-wasnt-there.webp?v=b751fc8840e2'); }
 .lost-page { min-height:58vh; display:grid; align-items:center; padding:64px 0; }
 .books-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 clamp(24px,4vw,62px); }
 .book-card { display:grid; grid-template-columns: minmax(100px,32%) 1fr; gap:clamp(16px,2.6vw,30px); align-items:center; padding:25px 0; border-top:1px solid var(--rule); position:relative; min-width:0; }
@@ -233,17 +233,17 @@ body .sp-family-nav .sp-family-home,body .sp-family-nav a[aria-current] { color:
 }
 
 /* Synced book artwork */
-.book-1 { --book-art: url("/images/art-dont-go-into-the-swamp.webp?v=c87eaf5cf0fb"); }
-.book-2 { --book-art: url("/images/art-the-scarecrows-know-your-name.webp?v=d827098fd8bc"); }
-.book-3 { --book-art: url("/images/art-the-mark-spreads.webp?v=f4bd69813aac"); }
-.book-4 { --book-art: url("/images/art-welcome-to-camp-sunny-pines.webp?v=c15f57d509d1"); }
-.book-5 { --book-art: url("/images/art-the-house-that-wasnt-there.webp?v=54229de5da47"); }
-.book-6 { --book-art: url("/images/art-say-it-three-times.webp?v=780023e6f5af"); }
-.book-7 { --book-art: url("/images/art-the-last-bus-home.webp?v=9cf96667a471"); }
-.book-8 { --book-art: url("/images/art-dont-feed-the-statue.webp?v=0a7efa80a795"); }
-.book-9 { --book-art: url("/images/art-the-substitute.webp?v=bb737ff11105"); }
-.book-10 { --book-art: url("/images/art-beware-the-tide-pools.webp?v=38af11eb0010"); }
-.book-11 { --book-art: url("/images/art-dont-wake-the-exhibit.webp?v=1d4b3f5b14cb"); }
+.book-1 { --book-art: url("/images/art-dont-go-into-the-swamp.webp?v=2cfb1b9546c0"); }
+.book-2 { --book-art: url("/images/art-the-scarecrows-know-your-name.webp?v=7bea9c1ec401"); }
+.book-3 { --book-art: url("/images/art-the-mark-spreads.webp?v=1d41a61a7398"); }
+.book-4 { --book-art: url("/images/art-welcome-to-camp-sunny-pines.webp?v=914a0c194b2b"); }
+.book-5 { --book-art: url("/images/art-the-house-that-wasnt-there.webp?v=b751fc8840e2"); }
+.book-6 { --book-art: url("/images/art-say-it-three-times.webp?v=97ab576439ad"); }
+.book-7 { --book-art: url("/images/art-the-last-bus-home.webp?v=0ecd5156022d"); }
+.book-8 { --book-art: url("/images/art-dont-feed-the-statue.webp?v=c5d35d0a4f91"); }
+.book-9 { --book-art: url("/images/art-the-substitute.webp?v=b250991327cc"); }
+.book-10 { --book-art: url("/images/art-beware-the-tide-pools.webp?v=efa3097d5b54"); }
+.book-11 { --book-art: url("/images/art-dont-wake-the-exhibit.webp?v=f893225244a0"); }
 .book-12 { --book-art: url("/images/art-dont-trust-the-snow.webp?v=d87fb28ef4e0"); }
 .book-13 { --book-art: url("/images/art-the-carnival-closes-at-midnight.webp?v=375345f1281a"); }
 .book-14 { --book-art: url("/images/art-dont-whistle-for-the-dog.webp?v=880a6dedc9bc"); }
